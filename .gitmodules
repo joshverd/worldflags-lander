@@ -1,0 +1,3 @@
+[submodule "worldflags-source"]
+	path = worldflags-source
+	url = git@github.com:joshverd/worldflags-source.git
