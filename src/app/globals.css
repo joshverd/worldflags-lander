@@ -250,12 +250,40 @@ h1 {
   flex-direction: column;
   gap: 12px;
 }
-.hero-flag img {
+/* Slot-machine windows: the hero flag, its code in the URL bar and its caption. */
+.roll {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.roll > span { display: block; }
+.roll-out {
+  position: absolute;
+  inset: 0;
+  animation: roll-out 0.7s cubic-bezier(0.65, 0, 0.15, 1) forwards;
+}
+.roll-in { animation: roll-in 0.7s cubic-bezier(0.65, 0, 0.15, 1); }
+@keyframes roll-in { from { transform: translateY(-100%); } }
+@keyframes roll-out { to { transform: translateY(100%); } }
+
+.roll-code {
+  display: inline-block;
+  height: 1lh;
+  vertical-align: bottom;
+  color: var(--ink);
+}
+.roll-flag {
   width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  aspect-ratio: 4 / 3;
   border: 1px solid var(--rule);
 }
+.roll-flag > span, .roll-flag img {
+  width: 100%;
+  height: 100%;
+}
+.roll-flag img { object-fit: cover; }
+.roll-line { flex: 1 1 0; height: 1lh; white-space: nowrap; }
+.roll-meta { flex: 0 0 auto; min-width: 150px; text-align: right; }
 .hero-flag figcaption {
   display: flex;
   justify-content: space-between;
@@ -279,8 +307,8 @@ h1 {
 }
 .strip-flags { display: flex; align-items: center; gap: 10px; }
 .strip-flags img {
-  width: 30px;
-  height: 20px;
+  width: 28px;
+  height: 21px;
   object-fit: cover;
   border: 1px solid var(--rule);
 }
@@ -336,7 +364,7 @@ h1 {
 }
 .snippet-flag { flex: 0 0 52px; }
 .snippet-flag img {
-  width: 36px;
+  width: 32px;
   height: 24px;
   object-fit: cover;
   border: 1px solid var(--rule);
@@ -422,7 +450,7 @@ h1 {
 .tile img {
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border: 1px solid var(--rule);
   background: #fafafa;

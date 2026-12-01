@@ -1,5 +1,6 @@
 import { CopyButton } from "@/components/CopyButton";
 import { Faq } from "@/components/Faq";
+import { Hero } from "@/components/Hero";
 import { FlagIndex } from "@/components/FlagIndex";
 import { Nav } from "@/components/Nav";
 import { flagFileSize } from "@/lib/fileSize";
@@ -70,6 +71,11 @@ function JsonSample() {
 }
 
 export default function Home() {
+  // Countries only: their codes are all two letters, so the URL bar never changes width.
+  const heroFlags = flags
+    .filter((f) => f.isCountry)
+    .map((f) => ({ code: f.code, name: f.name, size: flagFileSize(f.code) }));
+
   const coverage = [
     { label: "Countries", n: counts.countries, text: "Every ISO 3166-1 code, territories included." },
     { label: "Subdivisions", n: counts.subdivisions, text: "England, Scotland, Wales, Catalonia and more." },
@@ -143,31 +149,7 @@ export default function Home() {
       <Nav github={GITHUB} />
 
       <main>
-        <section className="hero">
-          <div className="hero-copy">
-            <h1>Every flag,<br />one URL away.</h1>
-            <p className="lede">
-              Crisp SVG flags for all {counts.countries} countries and territories, plus places like Scotland and groups
-              like the EU. No API key, no package, no build step.
-            </p>
-            <div className="url-group">
-              <div className="url-bar">
-                <span className="url"><span className="muted">{SITE}/</span>JP</span>
-                <CopyButton text={flagUrl("JP")} className="pill pill-solid pill-40" />
-              </div>
-              <p className="url-note">
-                Use capitals. <Code>/JP</Code> and <Code>/JP.svg</Code> both work; <Code>/jp</Code> returns 404.
-              </p>
-            </div>
-          </div>
-          <figure className="hero-flag">
-            <Flag code="JP" />
-            <figcaption>
-              <span>Japan</span>
-              <span className="mono muted">JP · 3:2 · {flagFileSize("JP")}</span>
-            </figcaption>
-          </figure>
-        </section>
+        <Hero flags={heroFlags} initial={heroFlags.find((f) => f.code === "JP")!} site={SITE} countries={counts.countries} />
 
         <div className="strip">
           <div className="strip-flags">

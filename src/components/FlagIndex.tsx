@@ -18,7 +18,7 @@ function Tile({ flag, site }: { flag: FlagItem; site: string }) {
       aria-label={`Copy the URL for ${flag.name}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={url} alt="" loading="lazy" width={192} height={128} />
+      <img src={url} alt="" loading="lazy" width={192} height={144} />
       <span className="tile-text">
         <span className="tile-name">{flag.name}</span>
         <span className="tile-code" aria-live="polite">{copied ? "Copied URL ✓" : flag.code}</span>
