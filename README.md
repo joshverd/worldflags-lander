@@ -37,8 +37,7 @@ The site is served from the same R2 bucket as the flags, in a `site/` folder.
 A production build expects that: its JS, CSS, fonts and icon are requested from
 `/site/...` (see `src/lib/prefix.ts`). `bun run dev` is unaffected.
 
-The pipeline is defined in `buddy.yml`, which also lists the variables it needs.
-Its steps, on push to `main`:
+Pipeline steps (Buddy), on push to `main`:
 
 1. Check out **with submodules** (`worldflags-source` is cloned over HTTPS, no key needed).
 2. `bun install --frozen-lockfile`
