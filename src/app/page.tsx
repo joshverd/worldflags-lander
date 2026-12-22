@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CopyButton } from "@/components/CopyButton";
 import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
@@ -5,6 +6,10 @@ import { FlagIndex } from "@/components/FlagIndex";
 import { Nav } from "@/components/Nav";
 import { flagFileSize } from "@/lib/fileSize";
 import { FLAGS_JSON_URL, GITHUB, ISSUES_URL, REGIONS, SITE, counts, flagUrl, flags, total } from "@/lib/flags";
+
+// The same page is also reachable at /site/index.html; this keeps search engines on the root URL.
+// Set here rather than in the layout so other pages don't inherit it.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const STRIP = ["FR", "BR", "KR", "NG", "SE", "MX", "IN", "ZA"];
 
