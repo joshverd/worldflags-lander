@@ -51,6 +51,13 @@ takes the site offline again without touching the flags.
 
 Nothing is uploaded outside `site/`, so flag files and their rules are never touched.
 
+## Search engines
+
+- `src/app/layout.tsx` sets the title, description and social sharing tags; `src/app/page.tsx` sets the canonical URL.
+- `public/og.png` is the 1200×630 sharing image.
+- `src/app/sitemap.ts` builds the sitemap. It deploys to `https://worldflags.io/site/sitemap.xml`;
+  submit that URL in Google Search Console. Add new pages to it as they are created.
+
 ## Picking up new flags
 
 ```bash
